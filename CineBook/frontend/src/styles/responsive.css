@@ -1,0 +1,19 @@
+@media (max-width: 1199.98px) { .topbar-search { width: 220px; } }
+@media (max-width: 991.98px) {
+  .sidebar { transform: translateX(-100%); width: var(--side-w) !important; }
+  .sidebar.is-open { transform: none; }
+  .app-shell .main-area, .app-shell.collapsed .main-area { margin-left: 0; }
+  .app-shell.collapsed .brand-text, .app-shell.collapsed .nav-item-link span, .app-shell.collapsed .nav-group { display: initial; }
+  .app-shell.collapsed .nav-item-link { justify-content: flex-start; }
+  .sidebar-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,.5); z-index: 1035; }
+  .topbar { padding: 12px 16px; flex-wrap: wrap; } .content { padding: 8px 16px 32px; }
+  .topbar-search { order: 10; width: 100%; }
+  .summary-card { position: static; }
+  .film-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) { .sidebar-backdrop { display: none; } }
+@media (max-width: 575.98px) {
+  .welcome { font-size: 21px; } .stat-card { padding: 14px; gap: 10px; } .stat-icon { width: 42px; height: 42px; font-size: 19px; }
+  .stat-value { font-size: 18px; } .film-grid { grid-template-columns: 1fr 1fr; } .act { margin-left: 3px; }
+  .cb-toast { left: 12px; right: 12px; top: 12px; }
+}
