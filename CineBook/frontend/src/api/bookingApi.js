@@ -5,14 +5,27 @@ const apiBase = (import.meta.env.VITE_API_BASE_URL || 'https://cinebook-theatre-
   .replace(/\/api\/v1\/theatre-bookings\/?$/, '');
 const http = axios.create({ baseURL: `${apiBase}/api/v1/theatre-bookings`, timeout: 15000 });
 
-export const errMsg = (e) => {
-  const payload = e.response?.data;
-  const serverMessage = typeof payload === 'string'
-    ? payload
-    : payload?.error ?? payload?.message;
-  if (typeof serverMessage === 'string' && serverMessage.trim()) return serverMessage;
+const messageFrom = (value) => {
+  if (typeof value === 'string' && value.trim()) return value;
+  if (!value || typeof value !== 'object') return '';
+
+  // APIs may return either { message } or { error: { code, message } }.
+  if (typeof value.message === 'string' && value.message.trim()) return value.message;
+  if (typeof value.error === 'string' && value.error.trim()) return value.error;
+  if (value.error && typeof value.error === 'object'
+    && typeof value.error.message === 'string' && value.error.message.trim()) {
+    return value.error.message;
+  }
+  return '';
+};
+
+export const errMsg = (e = {}) => {
+  const serverMessage = messageFrom(e.response?.data);
+  if (serverMessage) return serverMessage;
   if (e.request) return 'Cannot reach the booking server. Please try again later.';
-  return typeof e.message === 'string' ? e.message : 'The request could not be completed.';
+  return typeof e.message === 'string' && e.message.trim()
+    ? e.message
+    : 'The request could not be completed.';
 };
 
 export const getBookings = () => http.get('').then((r) => r.data);
