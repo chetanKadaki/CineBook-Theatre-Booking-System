@@ -1,10 +1,19 @@
 import axios from 'axios';
 
-const http = axios.create({ baseURL: '/api/v1/theatre-bookings', timeout: 15000 });
+const apiBase = (import.meta.env.VITE_API_BASE_URL || 'https://cinebook-theatre-booking-system-production.up.railway.app')
+  .replace(/\/+$/, '')
+  .replace(/\/api\/v1\/theatre-bookings\/?$/, '');
+const http = axios.create({ baseURL: `${apiBase}/api/v1/theatre-bookings`, timeout: 15000 });
 
-export const errMsg = (e) =>
-  e.response?.data?.error ||
-  (e.request ? 'Cannot reach the server. Is the Spring Boot backend running on port 8080?' : e.message);
+export const errMsg = (e) => {
+  const payload = e.response?.data;
+  const serverMessage = typeof payload === 'string'
+    ? payload
+    : payload?.error ?? payload?.message;
+  if (typeof serverMessage === 'string' && serverMessage.trim()) return serverMessage;
+  if (e.request) return 'Cannot reach the booking server. Please try again later.';
+  return typeof e.message === 'string' ? e.message : 'The request could not be completed.';
+};
 
 export const getBookings = () => http.get('').then((r) => r.data);
 export const getBooking = (id) => http.get(`/${id}`).then((r) => r.data);

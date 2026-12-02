@@ -38,7 +38,11 @@ export default function App() {
   }, []);
   useEffect(() => { refresh(); }, [refresh]);
 
-  const notify = useCallback((msg, type = 'success') => setToast({ msg, type, id: Date.now() }), []);
+  const notify = useCallback((msg, type = 'success') => setToast({
+    msg: typeof msg === 'string' ? msg : api.errMsg({ response: { data: msg } }),
+    type,
+    id: Date.now(),
+  }), []);
 
   const confirmCancel = async () => {
     setCancelling(true);
