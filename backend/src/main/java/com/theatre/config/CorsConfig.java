@@ -25,7 +25,8 @@ public class CorsConfig {
                          frontendOrigin,
                          "https://cine-book-theatre-booking-system.vercel.app",
                          "https://cine-book-theatre-booking-system-adzqeqz7j-cgk5.vercel.app",
-                         "https://cine-book-theatre-booking-system-c9hzsdp-kcgk5.vercel.app"
+                         "https://cine-book-theatre-booking-system-c9hzsdp-kcgk5.vercel.app",
+                         "https://cine-book-theatre-booking-system-c9hzsdpkc-cgk5.vercel.app"
                  )
                  .allowedMethods(
                          "GET", "POST", "PUT", "PATCH",
