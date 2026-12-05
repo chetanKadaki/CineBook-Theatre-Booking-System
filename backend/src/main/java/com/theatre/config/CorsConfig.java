@@ -18,8 +18,13 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry r) {
                 r.addMapping("/api/**")
-                 .allowedOrigins("http://localhost:5500", "http://127.0.0.1:5500", frontendOrigin)
-                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
+                 .allowedOrigins(
+                         "http://localhost:5500",
+                         "http://127.0.0.1:5500",
+                         frontendOrigin,
+                         "https://cine-book-theatre-booking-system-adzqeqz7j-cgk5.vercel.app")
+                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+                 .allowedHeaders("*");
             }
         };
     }
