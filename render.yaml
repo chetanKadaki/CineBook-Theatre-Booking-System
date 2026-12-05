@@ -2,10 +2,10 @@ services:
   - type: web
     name: cinebook-api
     runtime: docker
-    rootDir: cinebook-backend/CineBook/backend
+    rootDir: backend
     dockerfilePath: ./Dockerfile
     envVars:
-      - key: PORT
+      - key: SERVER_PORT
         value: 10000
       - key: DB_URL
         sync: false
@@ -19,16 +19,5 @@ services:
   - type: web
     name: cinebook-frontend
     runtime: static
-    rootDir: CineBook/frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_BASE_URL
-        fromService:
-          type: web
-          name: cinebook-api
-          envVarKey: RENDER_EXTERNAL_URL
+    rootDir: frontend
+    staticPublishPath: .

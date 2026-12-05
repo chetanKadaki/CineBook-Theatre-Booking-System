@@ -1,33 +1,10 @@
-
-# React frontend
-frontend/node_modules/
-frontend/dist/
-
-# Spring Boot backend
-cinebook-backend/target/
-
-# Environment files and secrets
+node_modules/
+dist/
+target/
 .env
-.env.*
-!.env.example
-frontend/.env
-frontend/.env.*
-cinebook-backend/.env
-cinebook-backend/.env.*
-
-# IDE files
-.vscode/
-.idea/
-*.iml
-.settings/
 .classpath
 .project
-
-# Logs
+.settings/
+.idea/
+.vscode/
 *.log
-
-# OS files
-.DS_Store
-Thumbs.db
-desktop.ini
-
