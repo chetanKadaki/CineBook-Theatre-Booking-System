@@ -5,7 +5,7 @@
 The application is developed using **HTML, CSS, JavaScript, Java Spring Boot, and MySQL**, following a frontend–backend architecture with RESTful API communication.
 
 ---
-Website URL : https://cine-book-theatre-booking-system-adzqeqz7j-cgk5.vercel.app/
+Website URL : https://cine-book-theatre-booking-system.vercel.app
 
 ## 📌 Table of Contents
 
